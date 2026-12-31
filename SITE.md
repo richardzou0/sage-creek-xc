@@ -37,7 +37,10 @@ Built from the "Design 2" prototype (December 30, 2026). The client's design not
 - 2027 tryout dates, standards and cost (not on the site yet)
 
 ## Hosting
-- GitHub and Vercel: see README.md
+- Live site: https://sage-creek-xc.vercel.app
+- Code: https://github.com/richardzou0/sage-creek-xc (public)
+- Every push to `main` deploys automatically on Vercel (team: midnight-designs)
 
 ## Recent Changes
+- 2026-12-31: Published to GitHub and Vercel.
 - 2026-12-31: Built Home, Coaches and Meets from the Design 2 prototype. Moved the client's source files out of `public/` into `_source/`.

@@ -2,6 +2,8 @@
 
 Website for Sage Creek High School cross country, Carlsbad, CA.
 
+Live: https://sage-creek-xc.vercel.app
+
 Next.js (App Router) + Tailwind CSS v4.
 
 ```bash

@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter-tight), system-ui, sans-serif;
+  --font-display: var(--font-anton), "Inter Tight", Impact, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --color-ink: #0a0a0a;
+  --color-green: #154734;
+  --color-green-bright: #2a8453;
+  --color-gold: #d4af37;
+  --color-fog: #f2f2f2;
+  --color-line: #d4d4d4;
+  --color-silver: #9a9a9a;
+  --color-steel: #a9b0b5;
+  --color-pale: #c9ced2;
+  --color-graphite: #3d3d3d;
+  --color-slate: #5e5e5e;
+
+  --animate-ticker: ticker 40s linear infinite;
+  --animate-tenets: ticker 55s linear infinite;
+  --animate-footer: footer-marquee 48s linear infinite;
+  --animate-slide-2: slide-2 13.5s ease-in-out infinite;
+  --animate-slide-3: slide-3 13.5s ease-in-out infinite;
+
+  @keyframes ticker {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes footer-marquee {
+    to {
+      transform: translateX(-33.3333%);
+    }
+  }
+  @keyframes slide-2 {
+    0%, 29% { opacity: 0; }
+    35%, 69% { opacity: 1; }
+    70%, 100% { opacity: 0; }
+  }
+  @keyframes slide-3 {
+    0%, 61% { opacity: 0; }
+    67%, 94% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+}
+
+/* Big condensed headline type */
+@utility heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  line-height: 1;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+/* Small spaced caps label */
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* Standard page section width and padding */
+@utility wrap {
+  max-width: 1360px;
+  margin-inline: auto;
+  padding: 96px 40px;
+  box-sizing: border-box;
+  @media (max-width: 820px) {
+    padding: 56px 20px;
+  }
+}
+
+@utility pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  white-space: nowrap;
+  border-radius: 999px;
+  background: var(--color-gold);
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+@utility pill-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  white-space: nowrap;
+  border-radius: 999px;
+  border: 1.5px solid #fff;
+  font-weight: 700;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-ink);
+  }
+
+  #week,
+  #warmup {
+    scroll-margin-top: 48px;
+  }
+
+  a:hover {
+    opacity: 0.75;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .motion-pause {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,43 @@
+# Sage Creek XC
+
+> The website for Sage Creek High School cross country (Carlsbad, CA), built to get the best runners in the area to join the team.
+
+Client: Coach Jason Jacobson ("Coach J"). Built by Richard (Designs by Rich).
+Built from the "Design 2" prototype (December 30, 2026). The client's design notes, photos and prototype live in `_source/` (kept off GitHub).
+
+## Brand Identity
+- Personality: clean, bold, simple, with emotion and storytelling
+- Colors: near-black `#0A0A0A`, white, silver/grays (`#9A9A9A`, `#C9CED2`, `#A9B0B5`), deep green `#154734`, gold `#D4AF37` (gold is only for Join buttons)
+- Fonts: Anton (big headlines), Inter Tight (everything else), JetBrains Mono (small spaced labels)
+- No card borders, no gradients on cards, short copy
+
+## Pages
+- **Home** (`/`) - fading hero of the three 2026 wins, ticker, "Good runners. Made great." (Train / Race / Team), "The whole athlete." box, tenets marquee, "Yichala / It is possible", the races we go to, team photos, Key team items, Warm-up routines (tabs), "Are you all in?" and footer
+- **Coaches** (`/coaches`) - six coach cards with bios in a side panel, Coach J quote, college logo wall, press links
+- **Meets** (`/meets`) - the 2026 schedule grouped by month with small calendars. The next meet is green. Past meets link to Athletic.net results; upcoming ones have an add-to-calendar button. Refreshes every hour.
+
+## Components
+- **SiteHeader** - logo, menu links, gold Join button; collapses to a menu button on smaller screens
+- **SiteFooter** - logo and school name, links, Instagram, phone, and the scrolling word marquee
+- **JoinSection** - "Are you all in?" with Email Coach J and Summer training buttons (on every page)
+- **Stripe** - the green/gold divider lines
+- **CoachGrid** - coach cards and the bio panel
+- **MeetsSchedule** - the meets list and calendars (separate desktop and phone layouts)
+
+## Where to change things
+- **All text, links, coaches, meets and photos:** `lib/content.ts`. This file becomes the CMS later.
+- **Photos:** `public/images/`
+- **Colors and fonts:** `app/globals.css` (colors) and `app/layout.tsx` (fonts)
+
+## Still needed from Jason
+- Links for Weekly workouts, Team notes and Team contract (they point nowhere yet)
+- Portraits for Coach Leigh Ann, Coach Nic and Coach Lindsay (gray placeholders now)
+- Summer training links to the old site (schsxcteam.com/summer-training), which will break once this site replaces it
+- Family permission for photos of runners
+- 2027 tryout dates, standards and cost (not on the site yet)
+
+## Hosting
+- GitHub and Vercel: see README.md
+
+## Recent Changes
+- 2026-12-31: Built Home, Coaches and Meets from the Design 2 prototype. Moved the client's source files out of `public/` into `_source/`.

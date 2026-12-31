@@ -1,0 +1,235 @@
+"use client";
+
+import Image from "next/image";
+import { useState } from "react";
+import type { Meet } from "@/lib/content";
+
+const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const weekLetters = ["S", "M", "T", "W", "T", "F", "S"];
+
+const pad = (n: number) => String(n).padStart(2, "0");
+const parse = (s: string) => {
+  const [y, m, d] = s.split("-").map(Number);
+  return new Date(y, m - 1, d);
+};
+const compact = (d: Date) => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
+
+function calendarLink(m: Meet) {
+  const start = parse(m.date);
+  const end = new Date(start);
+  end.setDate(end.getDate() + 1);
+  return (
+    "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" +
+    encodeURIComponent("Sage Creek XC: " + m.name) +
+    `&dates=${compact(start)}/${compact(end)}&location=` +
+    encodeURIComponent(m.location)
+  );
+}
+
+const calIcon = (
+  <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M20 11V6a1.5 1.5 0 0 0-1.5-1.5h-13A1.5 1.5 0 0 0 4 6v12.5A1.5 1.5 0 0 0 5.5 20H11M4 9.5h16M8 2.5v4M16 2.5v4M17.5 14.5v6M14.5 17.5h6" />
+  </svg>
+);
+
+type Props = { meets: Meet[]; season: number; today: string };
+
+export function MeetsSchedule({ meets, season, today }: Props) {
+  const next = meets.find((m) => m.date >= today) ?? meets[meets.length - 1];
+  const [sel, setSel] = useState(next.date);
+  const selected = meets.find((m) => m.date === sel) ?? next;
+
+  const months = [...new Set(meets.map((m) => Number(m.date.slice(5, 7))))].map((month) => {
+    const lead = new Date(season, month - 1, 1).getDay();
+    const len = new Date(season, month, 0).getDate();
+    const cells = Array.from({ length: 35 }, (_, i) => {
+      const n = i - lead + 1;
+      const inside = n >= 1 && n <= len;
+      const date = `${season}-${pad(month)}-${pad(n)}`;
+      return { n: inside ? n : null, date, meet: inside ? meets.find((m) => m.date === date) : undefined };
+    });
+    return { month, name: monthNames[month - 1], cells, meets: meets.filter((m) => Number(m.date.slice(5, 7)) === month) };
+  });
+
+  const pick = (date: string) => {
+    setSel(date);
+    // Each meet appears in both layouts; scroll to whichever is showing
+    const rows = document.querySelectorAll<HTMLElement>(`[data-meet="${date}"]`);
+    rows.forEach((el) => el.offsetParent && el.scrollIntoView({ behavior: "smooth", block: "center" }));
+  };
+
+  const rowColors = (m: Meet) => {
+    const on = m.date === sel;
+    const past = m.date < today;
+    return {
+      on,
+      past,
+      bg: on ? "#154734" : "transparent",
+      fg: on ? "#FFFFFF" : past ? "#646B70" : "#0A0A0A",
+      sub: on ? "#FFFFFF" : "#5B6267",
+    };
+  };
+
+  const action = (m: Meet) =>
+    m.date < today ? (
+      <a href={m.url} target="_blank" rel="noopener" aria-label={`${m.name} results`} className="inline-flex min-h-11 items-center text-base font-bold underline underline-offset-4">
+        Results
+      </a>
+    ) : (
+      <a href={calendarLink(m)} target="_blank" rel="noopener" aria-label={`Add ${m.name} to calendar`} title="Add to calendar" className="-mr-2.5 inline-flex h-11 w-11 items-center justify-center">
+        {calIcon}
+      </a>
+    );
+
+  const standards = (m: Meet) =>
+    m.standards && (
+      <>
+        <span>
+          {m.standards.label ? `${m.standards.label} boys` : "Boys"} under {m.standards.boys}
+        </span>
+        <span>
+          {m.standards.label ? `${m.standards.label} girls` : "Girls"} under {m.standards.girls}
+        </span>
+      </>
+    );
+
+  const calendars = (big: boolean) =>
+    months.map((mo) => (
+      <div key={mo.month} className={big ? "" : "flex-[0_0_308px] snap-start"}>
+        <div className={`heading leading-[1.2] ${big ? "mb-1 ml-3 text-[22px]" : "mb-1 ml-3.5 text-2xl"}`}>{mo.name}</div>
+        <div className={`grid grid-cols-7 ${big ? "auto-rows-[30px] gap-[3px]" : "auto-rows-[40px] gap-1"}`}>
+          {weekLetters.map((l, i) => (
+            <div key={i} className="flex items-center justify-center text-[13px] font-semibold text-steel">
+              {l}
+            </div>
+          ))}
+          {mo.cells.map((c, i) => {
+            if (c.meet) {
+              const on = c.date === sel;
+              const past = c.date < today;
+              return (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => pick(c.date)}
+                  aria-label={`${c.meet.name}, ${mo.name} ${c.n}`}
+                  className="flex cursor-pointer items-center justify-center rounded-md border-0 text-[15px] font-extrabold"
+                  style={{ background: on ? "#FFFFFF" : past ? "#50575C" : "#2A8453", color: on ? "#0A0A0A" : "#FFFFFF" }}
+                >
+                  {c.n}
+                </button>
+              );
+            }
+            const now = c.n !== null && c.date === today;
+            return (
+              <div
+                key={i}
+                className="flex items-center justify-center rounded-md border-[1.5px] text-[15px] font-medium"
+                style={{ borderColor: now ? "#FFFFFF" : "transparent", color: now ? "#FFFFFF" : "#A9B0B5" }}
+              >
+                {c.n}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    ));
+
+  return (
+    <>
+      {/* Desktop: list beside photo and calendars */}
+      <main className="flex flex-wrap items-stretch max-[820px]:hidden">
+        <section className="box-border min-w-0 flex-[999_1_640px] pt-11 pr-10 pb-14 pl-16">
+          <h1 className="heading mb-6 text-[84px] leading-[1.05]">{season} season</h1>
+          <div className="overflow-x-auto">
+            <div className="min-w-[520px]">
+              {months.map((mo) => (
+                <div key={mo.month} className="grid grid-cols-[clamp(124px,20%,172px)_minmax(0,1fr)] border-t-2 border-ink pb-5">
+                  <h2 className="heading m-0 pt-3.5 text-[28px] leading-[1.2]">{mo.name}</h2>
+                  <div>
+                    {mo.meets.map((m) => {
+                      const c = rowColors(m);
+                      const d = parse(m.date);
+                      return (
+                        <div
+                          key={m.date}
+                          data-meet={m.date}
+                          className="box-border grid min-h-[68px] grid-cols-[92px_minmax(0,1fr)_clamp(134px,24.8%,176px)_60px] items-center border-b border-line px-4 py-1.5"
+                          style={{ background: c.bg, color: c.fg }}
+                        >
+                          <div className="flex items-baseline gap-2">
+                            <span className="heading min-w-8 text-[30px] leading-[1.1]">{d.getDate()}</span>
+                            <span className="text-[15px] font-semibold" style={{ color: c.sub }}>{dayNames[d.getDay()]}</span>
+                          </div>
+                          <div className="flex flex-col gap-0.5 pr-2">
+                            <span className="text-[19px] leading-[1.25] font-bold">{m.name}</span>
+                            <span className="text-[15px] leading-[1.4]" style={{ color: c.sub }}>{m.location}</span>
+                            {m.start && <span className="text-[15px] leading-[1.4]" style={{ color: c.sub }}>{m.start}</span>}
+                          </div>
+                          <div className="flex flex-col gap-0.5 text-[15px]" style={{ color: c.sub }}>
+                            {m.who && <span>{m.who}</span>}
+                            {standards(m)}
+                          </div>
+                          <div className="flex justify-end">{action(m)}</div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+        <aside className="flex max-w-full min-w-0 flex-[1_0_min(100%,420px)] flex-col bg-ink text-white">
+          <div className="relative min-h-0 flex-[1_1_280px]">
+            <Image src={selected.photo} alt="" fill sizes="420px" className="object-cover" style={{ objectPosition: selected.position }} />
+          </div>
+          <div className="flex flex-col gap-7 px-10 pt-8 pb-10">{calendars(true)}</div>
+        </aside>
+      </main>
+
+      {/* Phone: calendars swipe above the list */}
+      <main className="hidden max-[820px]:block">
+        <h1 className="heading m-0 px-5 pt-7 pb-5 text-[52px] leading-[1.1]">{season} season</h1>
+        <div
+          tabIndex={0}
+          role="group"
+          aria-label="Calendar"
+          className="flex snap-x snap-mandatory scroll-pl-5 gap-8 overflow-x-auto bg-ink px-5 pt-5 pb-6 text-white [scrollbar-width:none]"
+        >
+          {calendars(false)}
+        </div>
+        <div className="pt-7 pb-8">
+          {months.map((mo) => (
+            <section key={mo.month} className="pb-7">
+              <h2 className="heading mx-5 border-b-2 border-ink pb-2 text-[28px] leading-[1.2]">{mo.name}</h2>
+              {mo.meets.map((m) => {
+                const c = rowColors(m);
+                const d = parse(m.date);
+                return (
+                  <div key={m.date} data-meet={m.date} className="px-5" style={{ background: c.bg, color: c.fg }}>
+                    <div className="grid grid-cols-[56px_minmax(0,1fr)_auto] items-center gap-x-2 border-b border-line py-3.5">
+                      <div className="flex flex-col self-start">
+                        <span className="heading text-[30px] leading-[1.1]">{d.getDate()}</span>
+                        <span className="text-sm font-semibold" style={{ color: c.sub }}>{dayNames[d.getDay()]}</span>
+                      </div>
+                      <div className="flex flex-col gap-[3px] self-start text-[15px] leading-[1.4]" style={{ color: c.sub }}>
+                        <span className="text-lg leading-[1.25] font-bold" style={{ color: c.fg }}>{m.name}</span>
+                        <span>{m.location}</span>
+                        {m.start && <span>{m.start}</span>}
+                        {m.who && <span>{m.who}</span>}
+                        {standards(m)}
+                      </div>
+                      <div>{action(m)}</div>
+                    </div>
+                  </div>
+                );
+              })}
+            </section>
+          ))}
+        </div>
+      </main>
+    </>
+  );
+}

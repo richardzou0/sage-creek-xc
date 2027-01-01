@@ -25,7 +25,7 @@ Built from the "Design 2" prototype (December 30, 2026). The client's design not
 - **Meets** (`/meets`) - the 2026 schedule grouped by month with small calendars. The next meet is green. Past meets link to Athletic.net results; upcoming ones have an add-to-calendar button. Refreshes every hour.
 
 ## Components
-- **SiteHeader** - logo, menu links, gold Join button; collapses to a menu button on smaller screens
+- **SiteHeader** - logo, menu links, gold Join button. Stays at the top of the screen: hides when scrolling down, comes back when scrolling up, and turns solid black (and a bit shorter) once you leave the top of the page. On the home page it's see-through over the photo until then. On smaller screens it collapses to a menu button; opening the menu turns the bar black and the menu unfolds from it
 - **SiteFooter** - logo and school name, links, Instagram, phone, and the scrolling word marquee
 - **JoinSection** - "Are you all in?" with Email Coach J and Summer training buttons (on every page)
 - **Stripe** - the green/gold divider lines
@@ -50,6 +50,7 @@ Built from the "Design 2" prototype (December 30, 2026). The client's design not
 - Every push to `main` deploys automatically on Vercel (team: midnight-designs)
 
 ## Recent Changes
+- 2027-01-01: Made the header sticky (hides on scroll down, shows on scroll up) and the phone menu open smoothly from a black header.
 - 2027-01-01: Black outlined buttons now turn white with black text on hover.
 - 2026-12-31: Smoothed the coach bio panel: longer, gentler slide in from the right, no page jump when it opens.
 - 2026-12-31: Added motion across the site: scroll reveals, ghost button hovers and drawn link underlines.

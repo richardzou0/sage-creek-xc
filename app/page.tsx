@@ -5,6 +5,7 @@ import { Warmup } from "@/components/home/Warmup";
 import { Yichala } from "@/components/home/Yichala";
 import { JoinSection } from "@/components/JoinSection";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
 import { Stripe } from "@/components/Stripe";
 import { reveal } from "@/lib/reveal";
 import { keyItems, pillars, races, teamPhotos, tenets, ticker, wholeAthlete } from "@/lib/content";
@@ -20,6 +21,7 @@ export default function Home() {
 
   return (
     <div className="relative overflow-x-clip bg-white text-lg leading-normal text-ink">
+      <SiteHeader overlay />
       <Hero />
 
       <div className="overflow-hidden bg-green py-4 text-white">

@@ -19,9 +19,7 @@ export default function MeetsPage() {
 
   return (
     <div className="relative bg-white text-lg leading-normal text-ink">
-      <div className="relative bg-ink">
-        <SiteHeader current="Meets" />
-      </div>
+      <SiteHeader current="Meets" />
       <MeetsSchedule meets={meets} season={season} today={today} />
       <Stripe />
       <JoinSection />

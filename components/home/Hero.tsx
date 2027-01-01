@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { heroSlides } from "@/lib/content";
-import { SiteHeader } from "../SiteHeader";
 
 // The three wins fade into each other, 4.5 seconds each
 const fade = ["", "animate-slide-2 motion-pause opacity-0", "animate-slide-3 motion-pause opacity-0"];
@@ -32,7 +31,6 @@ export function Hero() {
         </div>
       ))}
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,10,10,.55)_0,rgba(10,10,10,0)_200px,rgba(10,10,10,0)_38%,#0A0A0A_77%)] max-[820px]:bg-[linear-gradient(180deg,rgba(10,10,10,.5)_0,rgba(10,10,10,0)_120px,rgba(10,10,10,0)_210px,#0A0A0A_370px)]" />
-      <SiteHeader />
       <div className="relative mx-auto mt-auto box-border w-full max-w-[1360px] px-[clamp(20px,2.8cqw,40px)] pb-[clamp(32px,4cqw,56px)]">
         <h1 className="heading text-[clamp(57px,9cqw,134px)] leading-[1.04]">
           <span className="block animate-rise [animation-delay:150ms]">The best in</span>

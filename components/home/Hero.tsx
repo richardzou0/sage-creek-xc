@@ -18,7 +18,7 @@ export function Hero() {
             height={1314}
             sizes="100vw"
             priority={i === 0}
-            className="absolute top-0 left-0 h-auto w-full max-[820px]:hidden"
+            className={`absolute top-0 left-0 h-auto w-full max-[820px]:hidden ${i === 0 ? "animate-hero-zoom" : ""}`}
           />
           <Image
             src={s.phone}
@@ -27,7 +27,7 @@ export function Hero() {
             height={1049}
             sizes="100vw"
             priority={i === 0}
-            className="absolute top-0 left-0 hidden h-[372px] w-full object-cover max-[820px]:block"
+            className={`absolute top-0 left-0 hidden h-[372px] w-full object-cover max-[820px]:block ${i === 0 ? "animate-hero-zoom" : ""}`}
           />
         </div>
       ))}
@@ -35,11 +35,12 @@ export function Hero() {
       <SiteHeader />
       <div className="relative mx-auto mt-auto box-border w-full max-w-[1360px] px-[clamp(20px,2.8cqw,40px)] pb-[clamp(32px,4cqw,56px)]">
         <h1 className="heading text-[clamp(57px,9cqw,134px)] leading-[1.04]">
-          The best in
-          <br />
-          <span className="text-steel">San Diego</span> history.
+          <span className="block animate-rise [animation-delay:150ms]">The best in</span>
+          <span className="block animate-rise [animation-delay:270ms]">
+            <span className="text-steel">San Diego</span> history.
+          </span>
         </h1>
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-x-8 gap-y-5">
+        <div className="mt-6 flex animate-rise flex-wrap items-center justify-between gap-x-8 gap-y-5 [animation-delay:420ms]">
           <div>
             <p className="label text-[clamp(12px,1cqw,14px)] font-bold text-gold">
               Carlsbad, CA · 2026 CIF D-IV Boys &amp; Girls State Champions

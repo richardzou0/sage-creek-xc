@@ -37,9 +37,9 @@ export function SiteHeader({ current }: Props) {
               key={item.label}
               href={item.href}
               aria-current={current === item.label ? "page" : undefined}
-              className="inline-flex min-h-11 items-center aria-[current]:underline aria-[current]:decoration-2 aria-[current]:underline-offset-8"
+              className="inline-flex min-h-11 items-center"
             >
-              {item.label}
+              <span className="link-line [--line-gap:6px] [--line:2px]">{item.label}</span>
             </Link>
           ))}
         </nav>
@@ -59,7 +59,7 @@ export function SiteHeader({ current }: Props) {
         </button>
       </header>
       {open && (
-        <nav className="absolute top-[68px] right-0 left-0 z-[4] bg-ink px-5 pt-2 pb-7 text-white">
+        <nav className="absolute top-[68px] right-0 left-0 z-[4] animate-menu-in bg-ink px-5 pt-2 pb-7 text-white">
           {nav.map((item) => (
             <Link
               key={item.label}
@@ -67,7 +67,7 @@ export function SiteHeader({ current }: Props) {
               onClick={() => setOpen(false)}
               className="heading flex min-h-[60px] items-center text-[40px]"
             >
-              {item.label}
+              <span className="link-line [--line:3px]">{item.label}</span>
             </Link>
           ))}
         </nav>

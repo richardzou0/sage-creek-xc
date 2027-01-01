@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Anton, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { AgentationProvider } from "@/components/AgentationProvider";
+import { RevealObserver } from "@/components/RevealObserver";
 
 const anton = Anton({
   subsets: ["latin"],
@@ -43,6 +44,7 @@ export default function RootLayout({
     <html lang="en" className={`${anton.variable} ${interTight.variable} ${jetbrains.variable}`}>
       <body className="font-sans antialiased">
         {children}
+        <RevealObserver />
         <AgentationProvider />
       </body>
     </html>

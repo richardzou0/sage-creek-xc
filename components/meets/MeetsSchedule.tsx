@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import type { Meet } from "@/lib/content";
+import { reveal } from "@/lib/reveal";
 
 const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -73,11 +74,11 @@ export function MeetsSchedule({ meets, season, today }: Props) {
 
   const action = (m: Meet) =>
     m.date < today ? (
-      <a href={m.url} target="_blank" rel="noopener" aria-label={`${m.name} results`} className="inline-flex min-h-11 items-center text-base font-bold underline underline-offset-4">
-        Results
+      <a href={m.url} target="_blank" rel="noopener" aria-label={`${m.name} results`} className="inline-flex min-h-11 items-center text-base font-bold">
+        <span className="link-line link-line-full">Results</span>
       </a>
     ) : (
-      <a href={calendarLink(m)} target="_blank" rel="noopener" aria-label={`Add ${m.name} to calendar`} title="Add to calendar" className="-mr-2.5 inline-flex h-11 w-11 items-center justify-center">
+      <a href={calendarLink(m)} target="_blank" rel="noopener" aria-label={`Add ${m.name} to calendar`} title="Add to calendar" className="-mr-2.5 inline-flex h-11 w-11 items-center justify-center transition-transform duration-300 ease-(--ease-soft) hover:scale-110">
         {calIcon}
       </a>
     );
@@ -114,7 +115,7 @@ export function MeetsSchedule({ meets, season, today }: Props) {
                   type="button"
                   onClick={() => pick(c.date)}
                   aria-label={`${c.meet.name}, ${mo.name} ${c.n}`}
-                  className="flex cursor-pointer items-center justify-center rounded-md border-0 text-[15px] font-extrabold"
+                  className="flex cursor-pointer items-center justify-center rounded-md border-0 text-[15px] font-extrabold transition-[background-color,color,transform] duration-300 ease-(--ease-soft) hover:scale-110"
                   style={{ background: on ? "#FFFFFF" : past ? "#50575C" : "#2A8453", color: on ? "#0A0A0A" : "#FFFFFF" }}
                 >
                   {c.n}
@@ -141,11 +142,11 @@ export function MeetsSchedule({ meets, season, today }: Props) {
       {/* Desktop: list beside photo and calendars */}
       <main className="flex flex-wrap items-stretch max-[820px]:hidden">
         <section className="box-border min-w-0 flex-[999_1_640px] pt-11 pr-10 pb-14 pl-16">
-          <h1 className="heading mb-6 text-[84px] leading-[1.05]">{season} season</h1>
+          <h1 className="heading mb-6 animate-rise text-[84px] leading-[1.05] [animation-delay:100ms]">{season} season</h1>
           <div className="overflow-x-auto">
             <div className="min-w-[520px]">
-              {months.map((mo) => (
-                <div key={mo.month} className="grid grid-cols-[clamp(124px,20%,172px)_minmax(0,1fr)] border-t-2 border-ink pb-5">
+              {months.map((mo, i) => (
+                <div key={mo.month} {...reveal(i)} className="grid grid-cols-[clamp(124px,20%,172px)_minmax(0,1fr)] border-t-2 border-ink pb-5">
                   <h2 className="heading m-0 pt-3.5 text-[28px] leading-[1.2]">{mo.name}</h2>
                   <div>
                     {mo.meets.map((m) => {
@@ -155,7 +156,7 @@ export function MeetsSchedule({ meets, season, today }: Props) {
                         <div
                           key={m.date}
                           data-meet={m.date}
-                          className="box-border grid min-h-[68px] grid-cols-[92px_minmax(0,1fr)_clamp(134px,24.8%,176px)_60px] items-center border-b border-line px-4 py-1.5"
+                          className="box-border grid min-h-[68px] grid-cols-[92px_minmax(0,1fr)_clamp(134px,24.8%,176px)_60px] items-center border-b border-line px-4 py-1.5 transition-colors duration-500 ease-(--ease-soft)"
                           style={{ background: c.bg, color: c.fg }}
                         >
                           <div className="flex items-baseline gap-2">
@@ -183,7 +184,7 @@ export function MeetsSchedule({ meets, season, today }: Props) {
         </section>
         <aside className="flex max-w-full min-w-0 flex-[1_0_min(100%,420px)] flex-col bg-ink text-white">
           <div className="relative min-h-0 flex-[1_1_280px]">
-            <Image src={selected.photo} alt="" fill sizes="420px" className="object-cover" style={{ objectPosition: selected.position }} />
+            <Image key={selected.date} src={selected.photo} alt="" fill sizes="420px" className="animate-fade-in object-cover" style={{ objectPosition: selected.position }} />
           </div>
           <div className="flex flex-col gap-7 px-10 pt-8 pb-10">{calendars(true)}</div>
         </aside>
@@ -191,7 +192,7 @@ export function MeetsSchedule({ meets, season, today }: Props) {
 
       {/* Phone: calendars swipe above the list */}
       <main className="hidden max-[820px]:block">
-        <h1 className="heading m-0 px-5 pt-7 pb-5 text-[52px] leading-[1.1]">{season} season</h1>
+        <h1 className="heading m-0 animate-rise px-5 pt-7 pb-5 text-[52px] leading-[1.1]">{season} season</h1>
         <div
           tabIndex={0}
           role="group"
@@ -202,13 +203,13 @@ export function MeetsSchedule({ meets, season, today }: Props) {
         </div>
         <div className="pt-7 pb-8">
           {months.map((mo) => (
-            <section key={mo.month} className="pb-7">
+            <section key={mo.month} {...reveal()} className="pb-7">
               <h2 className="heading mx-5 border-b-2 border-ink pb-2 text-[28px] leading-[1.2]">{mo.name}</h2>
               {mo.meets.map((m) => {
                 const c = rowColors(m);
                 const d = parse(m.date);
                 return (
-                  <div key={m.date} data-meet={m.date} className="px-5" style={{ background: c.bg, color: c.fg }}>
+                  <div key={m.date} data-meet={m.date} className="px-5 transition-colors duration-500 ease-(--ease-soft)" style={{ background: c.bg, color: c.fg }}>
                     <div className="grid grid-cols-[56px_minmax(0,1fr)_auto] items-center gap-x-2 border-b border-line py-3.5">
                       <div className="flex flex-col self-start">
                         <span className="heading text-[30px] leading-[1.1]">{d.getDate()}</span>

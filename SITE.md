@@ -11,6 +11,14 @@ Built from the "Design 2" prototype (December 30, 2026). The client's design not
 - Fonts: Anton (big headlines), Inter Tight (everything else), JetBrains Mono (small spaced labels)
 - No card borders, no gradients on cards, short copy
 
+## Motion
+- Sections fade up as they scroll into view (add `{...reveal()}` from `lib/reveal.ts` to any element; `reveal(1)`, `reveal(2)` stagger a row)
+- The hero headline rises in on load and the first photo slowly settles
+- Buttons turn into ghost versions on hover: gold buttons become see-through with a gold outline and gold text; outlined buttons get a faint white fill
+- Menu links, footer links, press headlines, Read bio and Results get an underline that draws left to right
+- Photos zoom in slightly on hover; the coach bio panel slides in and out; pages fade in when you move between them
+- Everything switches off for visitors who turn on reduced motion
+
 ## Pages
 - **Home** (`/`) - fading hero of the three 2026 wins, ticker, "Good runners. Made great." (Train / Race / Team), "The whole athlete." box, tenets marquee, "Yichala / It is possible", the races we go to, team photos, Key team items, Warm-up routines (tabs), "Are you all in?" and footer
 - **Coaches** (`/coaches`) - six coach cards with bios in a side panel, Coach J quote, college logo wall, press links
@@ -42,5 +50,6 @@ Built from the "Design 2" prototype (December 30, 2026). The client's design not
 - Every push to `main` deploys automatically on Vercel (team: midnight-designs)
 
 ## Recent Changes
+- 2026-12-31: Added motion across the site: scroll reveals, ghost button hovers and drawn link underlines.
 - 2026-12-31: Published to GitHub and Vercel.
 - 2026-12-31: Built Home, Coaches and Meets from the Design 2 prototype. Moved the client's source files out of `public/` into `_source/`.

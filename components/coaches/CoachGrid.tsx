@@ -3,14 +3,25 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import type { Coach } from "@/lib/content";
+import { reveal } from "@/lib/reveal";
 
 export function CoachGrid({ coaches }: { coaches: Coach[] }) {
   const [openId, setOpenId] = useState<string | null>(null);
+  const [closing, setClosing] = useState(false);
   const coach = coaches.find((c) => c.id === openId);
+
+  // Slide the panel out, then unmount it
+  const close = () => setClosing(true);
+  const onAnimationEnd = () => {
+    if (closing) {
+      setOpenId(null);
+      setClosing(false);
+    }
+  };
 
   useEffect(() => {
     if (!coach) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpenId(null);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setClosing(true);
     document.documentElement.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
     return () => {
@@ -22,18 +33,20 @@ export function CoachGrid({ coaches }: { coaches: Coach[] }) {
   return (
     <>
       <div className="mt-14 grid grid-cols-3 gap-4 max-[820px]:mt-8 max-[820px]:grid-cols-1 max-[820px]:gap-3.5">
-        {coaches.map((c) => (
-          <div key={c.id} className="flex flex-col overflow-hidden rounded-lg bg-white">
+        {coaches.map((c, i) => (
+          <div key={c.id} {...reveal(i % 3)} className="group flex flex-col overflow-hidden rounded-lg bg-white">
             {c.photo ? (
-              <Image
-                src={c.photo.src}
-                alt={c.photo.alt}
-                width={816}
-                height={816}
-                sizes="(max-width: 820px) 100vw, 33vw"
-                className="aspect-square w-full object-cover"
-                style={{ objectPosition: c.photo.position }}
-              />
+              <div className="overflow-hidden">
+                <Image
+                  src={c.photo.src}
+                  alt={c.photo.alt}
+                  width={816}
+                  height={816}
+                  sizes="(max-width: 820px) 100vw, 33vw"
+                  className="aspect-square w-full object-cover transition-transform duration-700 ease-(--ease-soft) group-hover:scale-[1.04]"
+                  style={{ objectPosition: c.photo.position }}
+                />
+              </div>
             ) : (
               <div className="box-border flex aspect-square w-full items-end bg-line p-[18px] text-sm text-[#4D4D4D] max-[820px]:aspect-[4/3]">
                 {c.name} portrait
@@ -47,9 +60,9 @@ export function CoachGrid({ coaches }: { coaches: Coach[] }) {
                 type="button"
                 onClick={() => setOpenId(c.id)}
                 aria-label={`Read ${c.name} bio`}
-                className="mt-auto min-h-11 cursor-pointer self-start border-0 bg-transparent py-2.5 text-base font-bold underline decoration-[1.5px] underline-offset-[6px]"
+                className="mt-auto min-h-11 cursor-pointer self-start border-0 bg-transparent py-2.5 text-base font-bold"
               >
-                Read bio
+                <span className="link-line link-line-full [--line-gap:4px]">Read bio</span>
               </button>
             </div>
           </div>
@@ -57,15 +70,19 @@ export function CoachGrid({ coaches }: { coaches: Coach[] }) {
       </div>
 
       {coach && (
-        <div className="fixed inset-0 z-50 flex justify-end bg-[rgba(10,10,10,.6)]" onClick={() => setOpenId(null)}>
+        <div
+          className={`fixed inset-0 z-50 flex justify-end bg-[rgba(10,10,10,.6)] ${closing ? "animate-overlay-out" : "animate-overlay-in"}`}
+          onClick={close}
+        >
           <div
             role="dialog"
             aria-modal="true"
             aria-label={`${coach.name} bio`}
             onClick={(e) => e.stopPropagation()}
-            className="box-border h-full w-[min(720px,100%)] overflow-y-auto bg-white px-12 pt-10 pb-16 font-sans text-ink max-[820px]:px-5 max-[820px]:pt-5 max-[820px]:pb-12"
+            onAnimationEnd={(e) => e.target === e.currentTarget && onAnimationEnd()}
+            className={`box-border h-full ${closing ? "animate-panel-out" : "animate-panel-in"} w-[min(720px,100%)] overflow-y-auto bg-white px-12 pt-10 pb-16 font-sans text-ink max-[820px]:px-5 max-[820px]:pt-5 max-[820px]:pb-12`}
           >
-            <BioBody coach={coach} onClose={() => setOpenId(null)} />
+            <BioBody coach={coach} onClose={close} />
           </div>
         </div>
       )}
@@ -85,7 +102,7 @@ function BioBody({ coach, onClose }: { coach: Coach; onClose: () => void }) {
           autoFocus
           onClick={onClose}
           aria-label="Close bio"
-          className="h-11 w-11 cursor-pointer rounded-full border border-line bg-white text-[22px]"
+          className="h-11 w-11 cursor-pointer rounded-full border border-line bg-white text-[22px] transition-colors duration-300 ease-(--ease-soft) hover:border-ink"
         >
           ×
         </button>
@@ -144,7 +161,7 @@ function BioBody({ coach, onClose }: { coach: Coach; onClose: () => void }) {
           href={bio.link.href}
           target="_blank"
           rel="noopener"
-          className="mt-8 box-border inline-flex min-h-11 items-center rounded-full bg-ink px-[26px] py-4 text-base font-bold text-white"
+          className="mt-8 box-border inline-flex min-h-11 items-center rounded-full border-[1.5px] border-ink bg-ink px-[26px] py-4 text-base font-bold text-white transition-colors duration-300 ease-(--ease-soft) hover:bg-transparent hover:text-ink"
         >
           {bio.link.label}
         </a>

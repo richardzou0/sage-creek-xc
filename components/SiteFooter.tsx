@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { contact, footerWords, nav } from "@/lib/content";
+import { reveal } from "@/lib/reveal";
 
 const wordColor = (i: number) => (i % 3 === 1 ? "#9A9A9A" : i % 3 === 2 ? "#767676" : undefined);
 
@@ -14,7 +15,7 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-[#2B2B2B] bg-ink text-white">
       <div className="wrap !pt-16 !pb-0 max-[820px]:!pt-10">
-        <div className="flex flex-wrap items-start justify-between gap-x-10 gap-y-7">
+        <div {...reveal()} className="flex flex-wrap items-start justify-between gap-x-10 gap-y-7">
           <Link href="/" className="inline-flex items-center gap-5">
             <Image
               src="/images/logo.png"
@@ -35,7 +36,7 @@ export function SiteFooter() {
             {links.map((l) =>
               l.internal ? (
                 <Link key={l.label} href={l.href} className="inline-flex min-h-11 items-center whitespace-nowrap">
-                  {l.label}
+                  <span className="link-line">{l.label}</span>
                 </Link>
               ) : (
                 <a
@@ -44,7 +45,7 @@ export function SiteFooter() {
                   {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
                   className="inline-flex min-h-11 items-center whitespace-nowrap"
                 >
-                  {l.label}
+                  <span className="link-line">{l.label}</span>
                 </a>
               ),
             )}

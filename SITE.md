@@ -14,7 +14,7 @@ Built from the "Design 2" prototype (December 30, 2026). The client's design not
 ## Motion
 - Sections fade up as they scroll into view (add `{...reveal()}` from `lib/reveal.ts` to any element; `reveal(1)`, `reveal(2)` stagger a row)
 - The hero headline rises in on load and the first photo slowly settles
-- Buttons turn into ghost versions on hover: gold buttons become see-through with a gold outline and gold text; outlined buttons get a faint white fill
+- Buttons turn into ghost versions on hover: gold buttons become see-through with a gold outline and gold text; black outlined buttons turn white with black text
 - Menu links, footer links, press headlines, Read bio and Results get an underline that draws left to right
 - Photos zoom in slightly on hover; the coach bio panel slides in and out; pages fade in when you move between them
 - Everything switches off for visitors who turn on reduced motion
@@ -50,6 +50,7 @@ Built from the "Design 2" prototype (December 30, 2026). The client's design not
 - Every push to `main` deploys automatically on Vercel (team: midnight-designs)
 
 ## Recent Changes
+- 2027-01-01: Black outlined buttons now turn white with black text on hover.
 - 2026-12-31: Smoothed the coach bio panel: longer, gentler slide in from the right, no page jump when it opens.
 - 2026-12-31: Added motion across the site: scroll reveals, ghost button hovers and drawn link underlines.
 - 2026-12-31: Published to GitHub and Vercel.

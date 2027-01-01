@@ -50,6 +50,7 @@ Built from the "Design 2" prototype (December 30, 2026). The client's design not
 - Every push to `main` deploys automatically on Vercel (team: midnight-designs)
 
 ## Recent Changes
+- 2026-12-31: Smoothed the coach bio panel: longer, gentler slide in from the right, no page jump when it opens.
 - 2026-12-31: Added motion across the site: scroll reveals, ghost button hovers and drawn link underlines.
 - 2026-12-31: Published to GitHub and Vercel.
 - 2026-12-31: Built Home, Coaches and Meets from the Design 2 prototype. Moved the client's source files out of `public/` into `_source/`.

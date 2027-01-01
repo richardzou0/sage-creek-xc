@@ -1,13 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Coach } from "@/lib/content";
 import { reveal } from "@/lib/reveal";
 
 export function CoachGrid({ coaches }: { coaches: Coach[] }) {
   const [openId, setOpenId] = useState<string | null>(null);
   const [closing, setClosing] = useState(false);
+  const closeRef = useRef<HTMLButtonElement>(null);
   const coach = coaches.find((c) => c.id === openId);
 
   // Slide the panel out, then unmount it
@@ -16,6 +17,9 @@ export function CoachGrid({ coaches }: { coaches: Coach[] }) {
     if (closing) {
       setOpenId(null);
       setClosing(false);
+    } else {
+      // Focus after the slide so the browser doesn't jump to it mid-motion
+      closeRef.current?.focus({ preventScroll: true });
     }
   };
 
@@ -80,9 +84,9 @@ export function CoachGrid({ coaches }: { coaches: Coach[] }) {
             aria-label={`${coach.name} bio`}
             onClick={(e) => e.stopPropagation()}
             onAnimationEnd={(e) => e.target === e.currentTarget && onAnimationEnd()}
-            className={`box-border h-full ${closing ? "animate-panel-out" : "animate-panel-in"} w-[min(720px,100%)] overflow-y-auto bg-white px-12 pt-10 pb-16 font-sans text-ink max-[820px]:px-5 max-[820px]:pt-5 max-[820px]:pb-12`}
+            className={`box-border h-full will-change-transform ${closing ? "animate-panel-out" : "animate-panel-in"} w-[min(720px,100%)] overflow-y-auto bg-white px-12 pt-10 pb-16 font-sans text-ink max-[820px]:px-5 max-[820px]:pt-5 max-[820px]:pb-12`}
           >
-            <BioBody coach={coach} onClose={close} />
+            <BioBody coach={coach} onClose={close} closeRef={closeRef} />
           </div>
         </div>
       )}
@@ -90,7 +94,15 @@ export function CoachGrid({ coaches }: { coaches: Coach[] }) {
   );
 }
 
-function BioBody({ coach, onClose }: { coach: Coach; onClose: () => void }) {
+function BioBody({
+  coach,
+  onClose,
+  closeRef,
+}: {
+  coach: Coach;
+  onClose: () => void;
+  closeRef: React.RefObject<HTMLButtonElement | null>;
+}) {
   const { bio } = coach;
   const heading = (title: string) => <p className="label mt-10 text-slate">{title}</p>;
 
@@ -99,7 +111,7 @@ function BioBody({ coach, onClose }: { coach: Coach; onClose: () => void }) {
       <div className="flex items-center justify-between">
         <p className="label text-slate">{coach.role}</p>
         <button
-          autoFocus
+          ref={closeRef}
           onClick={onClose}
           aria-label="Close bio"
           className="h-11 w-11 cursor-pointer rounded-full border border-line bg-white text-[22px] transition-colors duration-300 ease-(--ease-soft) hover:border-ink"

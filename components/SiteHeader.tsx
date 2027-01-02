@@ -74,7 +74,7 @@ export function SiteHeader({ current, overlay = false }: Props) {
               priority
               className="-my-3 h-[68px] w-[60px] flex-none object-contain max-[820px]:-my-1 max-[820px]:h-12 max-[820px]:w-[42px]"
             />
-            <span className="text-[22px] font-black tracking-[-0.03em] whitespace-nowrap max-[820px]:text-xl">
+            <span className="font-[family-name:var(--font-spartans)] text-[26px] leading-none whitespace-nowrap max-[820px]:text-[22px]">
               SAGE CREEK XC
             </span>
           </Link>

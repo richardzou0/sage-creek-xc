@@ -7,7 +7,7 @@ export const contact = {
   phoneHref: "tel:+14152461390",
   instagram: "@sagecreekxc",
   instagramUrl: "https://www.instagram.com/sagecreekxc/",
-  summerTrainingUrl: "https://www.schsxcteam.com/summer-training",
+  summerTrainingUrl: "https://docs.google.com/spreadsheets/d/1h_EDqxbfGQsMSz0pI2eYvLY6LAu2SeoBFEpiZgQJDc8/edit?gid=386247851#gid=386247851",
   remindUrl: "https://www.remind.com/join/b44gb74",
   athleticNetUrl: "https://www.athletic.net/team/53118/cross-country",
 };
@@ -118,6 +118,8 @@ export const races = [
   },
 ];
 
+export const planText = "From first-time runners to elite level, there is a place for everyone.";
+
 export const teamPhotos = [
   { src: "/images/team-grass.jpg", alt: "The boys and girls relaxing on the grass after a run", size: "big", position: "50% 60%" },
   { src: "/images/finish-hug.jpg", alt: "Two girls hugging after the finish", size: "tall", position: "50% 30%" },
@@ -127,8 +129,8 @@ export const teamPhotos = [
 
 // Weekly workouts, Team notes and Team contract still need links from Jason.
 export const keyItems = [
-  { label: "Weekly workouts", href: "#week" },
-  { label: "Team notes", href: "#week" },
+  { label: "Weekly workouts", href: "https://docs.google.com/spreadsheets/d/16Kke23XmLcgPzaHPQ_vYWxOb8wtAlBgp2OU8zGtGjJQ/edit?usp=sharing" },
+  { label: "Team notes", href: "https://docs.google.com/document/d/14hEWJsLd7g7JZeilAFDvfob2pdJOQgDJN-eIlcXvgdc/edit?usp=sharing" },
   { label: "Results", href: contact.athleticNetUrl },
   { label: "Summer training", href: contact.summerTrainingUrl },
   { label: "Team contract", href: "#week" },

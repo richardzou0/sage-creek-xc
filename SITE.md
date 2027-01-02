@@ -8,7 +8,7 @@ Built from the "Design 2" prototype (December 30, 2026). The client's design not
 ## Brand Identity
 - Personality: clean, bold, simple, with emotion and storytelling
 - Colors: near-black `#0A0A0A`, white, silver/grays (`#9A9A9A`, `#C9CED2`, `#A9B0B5`), deep green `#154734`, gold `#D4AF37` (gold is only for Join buttons)
-- Fonts: Anton (big headlines), Inter Tight (everything else), JetBrains Mono (small spaced labels)
+- Fonts: Anton (big headlines), Inter Tight (everything else), JetBrains Mono (small spaced labels), NCAA Michigan St Spartans (the "SAGE CREEK XC" name in the navbar; file in app/fonts/, free for non-commercial use only)
 - No card borders, no gradients on cards, short copy
 
 ## Motion
@@ -38,9 +38,8 @@ Built from the "Design 2" prototype (December 30, 2026). The client's design not
 - **Colors and fonts:** `app/globals.css` (colors) and `app/layout.tsx` (fonts)
 
 ## Still needed from Jason
-- Links for Weekly workouts, Team notes and Team contract (they point nowhere yet)
+- Link for Team contract (it points nowhere yet)
 - Portraits for Coach Leigh Ann, Coach Nic and Coach Lindsay (gray placeholders now)
-- Summer training links to the old site (schsxcteam.com/summer-training), which will break once this site replaces it
 - Family permission for photos of runners
 - 2027 tryout dates, standards and cost (not on the site yet)
 
@@ -50,6 +49,9 @@ Built from the "Design 2" prototype (December 30, 2026). The client's design not
 - Every push to `main` deploys automatically on Vercel (team: midnight-designs)
 
 ## Recent Changes
+- 2027-01-02: Added a line next to "A plan for every level" (edit planText in lib/content.ts).
+- 2027-01-02: Weekly workouts, Team notes and Summer training now open Coach J's Google Docs and Sheets.
+- 2027-01-02: The "SAGE CREEK XC" name in the navbar now uses the NCAA Michigan St Spartans font.
 - 2027-01-01: Added two MCAL records to Coach J's track and field highlights.
 - 2027-01-01: Tenets are now a full-width type poster instead of a scrolling marquee. Coach J's bio lists the #1 San Diego and #2 CIF Division IV team marks by course.
 - 2027-01-01: Made the header sticky (hides on scroll down, shows on scroll up) and the phone menu open smoothly from a black header.

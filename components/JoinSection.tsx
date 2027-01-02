@@ -17,7 +17,7 @@ export function JoinSection() {
             <a href={`mailto:${contact.email}`} className="pill min-h-[60px] px-[30px] text-[17px] max-[820px]:flex-1 max-[820px]:px-3">
               Email Coach J
             </a>
-            <a href={contact.summerTrainingUrl} className="pill-outline min-h-[60px] px-[30px] text-[17px] max-[820px]:flex-1 max-[820px]:px-3">
+            <a href={contact.summerTrainingUrl} target="_blank" rel="noopener" className="pill-outline min-h-[60px] px-[30px] text-[17px] max-[820px]:flex-1 max-[820px]:px-3">
               Summer training
             </a>
           </div>

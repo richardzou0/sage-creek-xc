@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Anton, Inter_Tight, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { AgentationProvider } from "@/components/AgentationProvider";
 import { RevealObserver } from "@/components/RevealObserver";
@@ -24,6 +25,13 @@ const jetbrains = JetBrains_Mono({
   display: "swap",
 });
 
+// Navbar wordmark
+const spartans = localFont({
+  src: "./fonts/spartans.otf",
+  variable: "--font-spartans",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.schsxcteam.com"),
   title: {
@@ -41,7 +49,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${anton.variable} ${interTight.variable} ${jetbrains.variable}`}>
+    <html lang="en" className={`${anton.variable} ${interTight.variable} ${jetbrains.variable} ${spartans.variable}`}>
       <body className="font-sans antialiased">
         {children}
         <RevealObserver />

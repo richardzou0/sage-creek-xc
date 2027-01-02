@@ -9,7 +9,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Stripe } from "@/components/Stripe";
 import { reveal } from "@/lib/reveal";
-import { keyItems, pillars, races, teamPhotos, tenets, tenetsTitle, ticker, wholeAthlete } from "@/lib/content";
+import { keyItems, pillars, planText, races, teamPhotos, tenets, tenetsTitle, ticker, wholeAthlete } from "@/lib/content";
 
 const arrow = (
   <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-none transition-transform duration-300 ease-(--ease-soft) group-hover:translate-x-0.5 group-hover:-translate-y-0.5 max-[860px]:h-5 max-[860px]:w-5">
@@ -129,11 +129,16 @@ export default function Home() {
       </section>
 
       <section className="wrap">
-        <h2 {...reveal()} className="heading mb-[clamp(20px,2.6vw,36px)] text-[clamp(54px,6.6vw,96px)]">
-          <span className="text-silver">A plan for</span>
-          <br />
-          every level
-        </h2>
+        <div className="mb-[clamp(20px,2.6vw,36px)] flex items-end justify-between gap-10 max-[820px]:flex-col max-[820px]:items-start max-[820px]:gap-4">
+          <h2 {...reveal()} className="heading text-[clamp(54px,6.6vw,96px)]">
+            <span className="text-silver">A plan for</span>
+            <br />
+            every level
+          </h2>
+          <p {...reveal(1)} className="m-0 max-w-[380px] pb-2 text-lg leading-normal text-graphite max-[820px]:pb-0 max-[820px]:text-base">
+            {planText}
+          </p>
+        </div>
         <div className="grid auto-rows-[260px] grid-cols-4 gap-3 max-[820px]:auto-rows-[150px] max-[820px]:grid-cols-2 max-[820px]:gap-2">
           {teamPhotos.map((p, i) => (
             <div

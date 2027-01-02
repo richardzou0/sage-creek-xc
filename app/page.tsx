@@ -104,7 +104,7 @@ export default function Home() {
           <h2 {...reveal()} className="heading text-[clamp(54px,6.9vw,99px)] text-pale">
             <span className="text-slate">The</span> best races <span className="text-slate">are</span> where we go
           </h2>
-          <div className="mt-[clamp(28px,3.4vw,48px)] grid grid-cols-3 gap-4 max-[820px]:grid-cols-1 max-[820px]:gap-7">
+          <div className="mt-[clamp(28px,3.4vw,48px)] grid grid-cols-3 gap-x-4 gap-y-[clamp(40px,4vw,56px)] max-[820px]:grid-cols-1 max-[820px]:gap-7">
             {races.map((r, i) => (
               <div key={r.name} {...reveal(i)} className="group">
                 <div className="overflow-hidden rounded-lg">

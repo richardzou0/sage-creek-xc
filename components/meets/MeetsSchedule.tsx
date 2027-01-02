@@ -34,9 +34,9 @@ const calIcon = (
   </svg>
 );
 
-type Props = { meets: Meet[]; season: number; today: string };
+type Props = { meets: Meet[]; season: number; today: string; heading?: "h1" | "h2" };
 
-export function MeetsSchedule({ meets, season, today }: Props) {
+export function MeetsSchedule({ meets, season, today, heading: Heading = "h1" }: Props) {
   const next = meets.find((m) => m.date >= today) ?? meets[meets.length - 1];
   const [sel, setSel] = useState(next.date);
   const selected = meets.find((m) => m.date === sel) ?? next;
@@ -142,7 +142,7 @@ export function MeetsSchedule({ meets, season, today }: Props) {
       {/* Desktop: list beside photo and calendars */}
       <main className="flex flex-wrap items-stretch max-[820px]:hidden">
         <section className="box-border min-w-0 flex-[999_1_640px] pt-11 pr-10 pb-14 pl-16">
-          <h1 className="heading mb-6 animate-rise text-[84px] leading-[1.05] [animation-delay:100ms]">{season} season</h1>
+          <Heading className="heading m-0 mb-6 animate-rise text-[84px] leading-[1.05] [animation-delay:100ms]">{season} season</Heading>
           <div className="overflow-x-auto">
             <div className="min-w-[520px]">
               {months.map((mo, i) => (
@@ -192,7 +192,7 @@ export function MeetsSchedule({ meets, season, today }: Props) {
 
       {/* Phone: calendars swipe above the list */}
       <main className="hidden max-[820px]:block">
-        <h1 className="heading m-0 animate-rise px-5 pt-7 pb-5 text-[52px] leading-[1.1]">{season} season</h1>
+        <Heading className="heading m-0 animate-rise px-5 pt-7 pb-5 text-[52px] leading-[1.1]">{season} season</Heading>
         <div
           tabIndex={0}
           role="group"

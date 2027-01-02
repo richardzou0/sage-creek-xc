@@ -4,11 +4,11 @@ import { MeetsSchedule } from "@/components/meets/MeetsSchedule";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Stripe } from "@/components/Stripe";
-import { meets, season } from "@/lib/content";
+import { seasons } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Meets",
-  description: `Sage Creek cross country ${season} meet schedule, start times and results.`,
+  description: `Sage Creek cross country ${seasons[0].year} meet schedule, start times and results.`,
 };
 
 // Rebuild hourly so the next meet and past results stay current
@@ -20,7 +20,11 @@ export default function MeetsPage() {
   return (
     <div className="relative bg-white text-lg leading-normal text-ink">
       <SiteHeader current="Meets" />
-      <MeetsSchedule meets={meets} season={season} today={today} />
+      {seasons
+        .filter((s) => s.meets.length)
+        .map((s, i) => (
+          <MeetsSchedule key={s.year} meets={s.meets} season={s.year} today={today} heading={i ? "h2" : "h1"} />
+        ))}
       <Stripe />
       <JoinSection />
       <SiteFooter />

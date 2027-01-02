@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { heroSlides } from "@/lib/content";
+import { heroSlides, seasons } from "@/lib/content";
 
 // The three wins fade into each other, 4.5 seconds each
 const fade = ["", "animate-slide-2 motion-pause opacity-0", "animate-slide-3 motion-pause opacity-0"];
@@ -52,7 +52,7 @@ export function Hero() {
               Join the team
             </a>
             <Link href="/meets" className="pill-outline min-h-[58px] px-7 text-[17px] max-[820px]:flex-auto">
-              2026 meets
+              {seasons[0].year} meets
             </Link>
           </div>
         </div>

@@ -22,7 +22,7 @@ Built from the "Design 2" prototype (December 30, 2026). The client's design not
 ## Pages
 - **Home** (`/`) - fading hero of the three 2026 wins, ticker, "Good runners. Made great." (Train / Race / Team), "The whole athlete." box, the "Tenets of success." poster (every line stretched to the same width, alternating black and gray) ending in a black "Yichala.", the races we go to, team photos, Key team items, Warm-up routines (tabs), "Are you all in?" and footer
 - **Coaches** (`/coaches`) - six coach cards with bios in a side panel, Coach J quote, college logo wall, press links
-- **Meets** (`/meets`) - the 2026 schedule grouped by month with small calendars. The next meet is green. Past meets link to Athletic.net results; upcoming ones have an add-to-calendar button. Refreshes every hour.
+- **Meets** (`/meets`) - the 2027 schedule on top and the 2026 season with results underneath, each grouped by month with small calendars. The next meet is green. Past meets link to Athletic.net results; upcoming ones have an add-to-calendar button. Refreshes every hour.
 
 ## Components
 - **SiteHeader** - logo, menu links, gold Join button. Stays at the top of the screen: hides when scrolling down, comes back when scrolling up, and turns solid black (and a bit shorter) once you leave the top of the page. On the home page it's see-through over the photo until then. On smaller screens it collapses to a menu button; opening the menu turns the bar black and the menu unfolds from it
@@ -49,6 +49,8 @@ Built from the "Design 2" prototype (December 30, 2026). The client's design not
 - Every push to `main` deploys automatically on Vercel (team: midnight-designs)
 
 ## Recent Changes
+- 2027-01-02: "The best races are where we go" now shows six races in order: Cool Breeze, Woodbridge, Rose City Invite, Mt. SAC, CIF State Meet (new photo) and NXN.
+- 2027-01-02: Meets page shows 2027 (Rose City on Oct 8 so far) above 2026. Add 2027 meets to `meets2027` in lib/content.ts and remove 2026 meets one by one as it fills. The home hero button now says "2027 meets".
 - 2027-01-02: "Yichala." is now the last line of the tenets poster, like the reference image (the "It is possible" band was removed).
 - 2027-01-02: Race pillar now lists Cool Breeze, Woodbridge, Rose City Invite and Mt. SAC.
 - 2027-01-02: Added a line next to "A plan for every level" (edit planText in lib/content.ts).

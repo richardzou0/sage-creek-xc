@@ -97,21 +97,42 @@ export const tenets = [
 
 export const races = [
   {
+    name: "Cool Breeze",
+    place: "Galway Downs, Temecula",
+    src: "/images/cool-breeze.jpg",
+    alt: "A Sage Creek girl racing under the lights at Cool Breeze",
+    position: "65% 50%",
+  },
+  {
+    name: "Woodbridge",
+    place: "Great Park, Irvine",
+    src: "/images/woodbridge.jpg",
+    alt: "A Sage Creek girl racing at night at Woodbridge",
+    position: "50% 50%",
+  },
+  {
+    name: "Rose City Invite",
+    place: "Portland, OR",
+    src: "/images/rose-city.jpg",
+    alt: "A Sage Creek girl racing past a line of fans at Rose City",
+    position: "50% 45%",
+  },
+  {
     name: "Mt. SAC",
     place: "Walnut, CA",
-    src: "/images/mt-sac.jpg",
-    alt: "Two boys with Mt. SAC medals speaking into a microphone",
-    position: "50% 30%",
+    src: "/images/mt-sac-race.jpg",
+    alt: "A Sage Creek boy racing on the track at Mt. SAC",
+    position: "40% 40%",
   },
   {
-    name: "CIF State",
+    name: "CIF State Meet",
     place: "Woodward Park, Fresno",
-    src: "/images/cif-state.jpg",
-    alt: "Both teams with medals and the state champion trophies",
-    position: "50% 40%",
+    src: "/images/cif-state-race.jpg",
+    alt: "Two Sage Creek girls racing around a dirt bend at Woodward Park",
+    position: "60% 60%",
   },
   {
-    name: "Nike Cross Nationals",
+    name: "NXN",
     place: "Glendoveer, Portland, OR",
     src: "/images/nike-cross-nationals.jpg",
     alt: "Seven girls arm in arm under the Nike Cross Nationals banner",
@@ -464,8 +485,6 @@ export const press = [
 
 // Meets
 
-export const season = 2026;
-
 const meetPhotos = {
   pack: "/images/girls-pack.jpg",
   night: "/images/mind.jpg",
@@ -488,7 +507,7 @@ export type Meet = {
 
 const AN = "https://www.athletic.net/CrossCountry/meet/";
 
-export const meets: Meet[] = [
+const meets2026: Meet[] = [
   { date: "2026-09-05", name: "Cool Breeze Invitational", location: "Galway Downs, Temecula", who: "Varsity, select JV", photo: meetPhotos.boy, position: "70% 40%", url: AN + "264385" },
   { date: "2026-09-12", name: "Cluster 1", location: "San Dieguito Sports Complex, Carlsbad", start: "9:10 AM", who: "Whole team", photo: meetPhotos.pack, position: "45% 50%", url: AN + "275886" },
   { date: "2026-09-19", name: "Woodbridge Invitational", location: "Great Park, Irvine", who: "Varsity, select JV", standards: { label: "JV", boys: "21:00", girls: "23:00" }, photo: meetPhotos.night, position: "42% 20%", url: AN + "273870" },
@@ -501,4 +520,14 @@ export const meets: Meet[] = [
   { date: "2026-11-07", name: "NCC League Championships", location: "Kit Carson Park, Escondido", start: "8:25 AM", who: "Top 12", photo: meetPhotos.night, position: "42% 20%", url: AN + "275449" },
   { date: "2026-11-14", name: "CIF San Diego Section Championships", location: "Morley Field, San Diego", start: "9:00 AM", who: "Top 7", photo: meetPhotos.section, position: "50% 60%", url: AN + "275452" },
   { date: "2026-11-28", name: "CIF State Championships", location: "Woodward Park, Fresno", who: "Qualifiers", photo: meetPhotos.state, position: "50% 45%", url: AN + "273403" },
+];
+
+const meets2027: Meet[] = [
+  { date: "2027-10-08", name: "Rose City Championship Invite", location: "Rose City Golf Course, Portland", who: "Varsity", photo: meetPhotos.night, position: "42% 20%", url: "https://www.athletic.net/team/53118/cross-country/2027" },
+];
+
+// Newest season first. As 2027 fills in, remove 2026 meets one by one.
+export const seasons = [
+  { year: 2027, meets: meets2027 },
+  { year: 2026, meets: meets2026 },
 ];

@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Hero } from "@/components/home/Hero";
 import { TenetsPoster } from "@/components/home/TenetsPoster";
 import { Warmup } from "@/components/home/Warmup";
-import { Yichala } from "@/components/home/Yichala";
 import { JoinSection } from "@/components/JoinSection";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -95,7 +94,6 @@ export default function Home() {
 
         <div className="mx-auto mt-[clamp(56px,7vw,112px)] max-w-[960px]">
           <TenetsPoster title={tenetsTitle} lines={tenets} />
-          <Yichala className="mt-[0.6%]" />
         </div>
       </section>
 

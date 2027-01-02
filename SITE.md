@@ -20,7 +20,7 @@ Built from the "Design 2" prototype (December 30, 2026). The client's design not
 - Everything switches off for visitors who turn on reduced motion
 
 ## Pages
-- **Home** (`/`) - fading hero of the three 2026 wins, ticker, "Good runners. Made great." (Train / Race / Team), "The whole athlete." box, the "Tenets of success." poster (every line stretched to the same width, alternating black and gray) ending in "Yichala / It is possible", the races we go to, team photos, Key team items, Warm-up routines (tabs), "Are you all in?" and footer
+- **Home** (`/`) - fading hero of the three 2026 wins, ticker, "Good runners. Made great." (Train / Race / Team), "The whole athlete." box, the "Tenets of success." poster (every line stretched to the same width, alternating black and gray) ending in a black "Yichala.", the races we go to, team photos, Key team items, Warm-up routines (tabs), "Are you all in?" and footer
 - **Coaches** (`/coaches`) - six coach cards with bios in a side panel, Coach J quote, college logo wall, press links
 - **Meets** (`/meets`) - the 2026 schedule grouped by month with small calendars. The next meet is green. Past meets link to Athletic.net results; upcoming ones have an add-to-calendar button. Refreshes every hour.
 
@@ -49,6 +49,8 @@ Built from the "Design 2" prototype (December 30, 2026). The client's design not
 - Every push to `main` deploys automatically on Vercel (team: midnight-designs)
 
 ## Recent Changes
+- 2027-01-02: "Yichala." is now the last line of the tenets poster, like the reference image (the "It is possible" band was removed).
+- 2027-01-02: Race pillar now lists Cool Breeze, Woodbridge, Rose City Invite and Mt. SAC.
 - 2027-01-02: Added a line next to "A plan for every level" (edit planText in lib/content.ts).
 - 2027-01-02: Weekly workouts, Team notes and Summer training now open Coach J's Google Docs and Sheets.
 - 2027-01-02: The "SAGE CREEK XC" name in the navbar now uses the NCAA Michigan St Spartans font.

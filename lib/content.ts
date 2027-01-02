@@ -58,7 +58,7 @@ export const pillars = [
   },
   {
     title: "Race.",
-    text: "Mt. SAC. The CIF State Meet. Nike Cross Nationals.",
+    text: "Cool Breeze. Woodbridge. Rose City Invite. Mt. SAC.",
     src: "/images/race.jpg",
     alt: "The girls racing in a pack through the eucalyptus trees",
     position: "28% 60%",
@@ -92,6 +92,7 @@ export const tenets = [
   "Pack first.",
   "If you give, you will get.",
   "Only my best.",
+  "Yichala.",
 ];
 
 export const races = [

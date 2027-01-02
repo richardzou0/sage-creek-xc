@@ -34,7 +34,7 @@ export function TenetsPoster({ title, lines }: { title: string; lines: string[] 
           <span
             data-fit
             className={`heading inline-block leading-[0.9] tracking-normal whitespace-nowrap ${
-              i % 2 ? "text-silver" : "text-ink"
+              i % 2 && i < all.length - 1 ? "text-silver" : "text-ink"
             }`}
             style={{ fontSize: `${(100 / (line.length * 0.43)).toFixed(2)}cqw` }}
           >

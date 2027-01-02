@@ -144,11 +144,22 @@ function BioBody({
             <>
               {heading(s.title)}
               <div className="mt-2.5 border-t border-[#E5E5E5]">
-                {s.items.map((item, i) => (
-                  <p key={item} className="m-0 border-b border-[#E5E5E5] py-[11px] text-base leading-[1.45]">
-                    {i < (s.boldFirst ?? 0) ? <b>{item}</b> : item}
-                  </p>
-                ))}
+                {s.items.map((item, i) =>
+                  typeof item === "string" ? (
+                    <p key={item} className="m-0 border-b border-[#E5E5E5] py-[11px] text-base leading-[1.45]">
+                      {i < (s.boldFirst ?? 0) ? <b>{item}</b> : item}
+                    </p>
+                  ) : (
+                    <div key={item.title} className="border-b border-[#E5E5E5] py-[11px] text-base leading-[1.45]">
+                      <p className="m-0">{item.title}</p>
+                      {item.lines.map((line) => (
+                        <p key={line} className="m-0 mt-1 pl-4 text-[15px] text-graphite">
+                          {line}
+                        </p>
+                      ))}
+                    </div>
+                  ),
+                )}
               </div>
             </>
           ) : (
@@ -156,9 +167,9 @@ function BioBody({
               <p className="label mt-9 text-slate">{s.title}</p>
               <p className="mt-2.5 mb-0 text-base leading-[1.9]">
                 {s.items.map((item, i) => (
-                  <span key={item}>
+                  <span key={typeof item === "string" ? item : item.title}>
                     {i > 0 && <br />}
-                    {item}
+                    {typeof item === "string" ? item : item.title}
                   </span>
                 ))}
               </p>

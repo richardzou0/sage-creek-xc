@@ -79,6 +79,8 @@ export const wholeAthlete = [
   { title: "Team.", src: "/images/team-boys.jpg", alt: "Six of the boys arm in arm after a race", position: "50% 60%" },
 ];
 
+export const tenetsTitle = "Tenets of success.";
+
 export const tenets = [
   "The little things are the big things.",
   "Brick by brick.",
@@ -166,10 +168,13 @@ export const footerWords = ["Fortitude.", "Perseverance.", "Resilience.", "All I
 
 // Coaches
 
+// A bio line, or a heading with sub-lines under it
+export type BioItem = string | { title: string; lines: string[] };
+
 export type BioSection = {
   title: string;
   note?: string;
-  items: string[];
+  items: BioItem[];
   // "rows" shows each item on its own ruled line; "lines" is a plain list
   style?: "rows" | "lines";
   boldFirst?: number; // how many of the first items are bold
@@ -230,7 +235,11 @@ export const coaches: Coach[] = [
             "CIF State 3rd Place, Girls D-IV, 2021 and 2025",
             "2022 CIF State 5th Place, Boys D-III",
             "2025 Individual CIF State Champion, D-IV",
-            "Coached the #1 all-time boys cross country team in San Diego history",
+            {
+              title: "#1 in San Diego history",
+              lines: ["3 Mile: Boys and Girls", "5K: Boys and Girls", "Woodward Park (CIF State course): Boys and Girls"],
+            },
+            { title: "#2 in CIF Division IV history", lines: ["Woodward Park: Boys and Girls"] },
             "12 top-10 team finishes at the CIF State Meet",
             "7 top-10 individual finishes at the CIF State Meet",
             "25 years advancing athletes and teams to the CIF State Meet",

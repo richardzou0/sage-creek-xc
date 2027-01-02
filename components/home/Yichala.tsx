@@ -3,9 +3,9 @@ import { reveal } from "@/lib/reveal";
 // "Yichala" fills the width, cut by a white band carrying "It is possible"
 const words = ["It", "is", "possible"];
 
-export function Yichala() {
+export function Yichala({ className = "mt-[clamp(40px,5vw,72px)]" }: { className?: string }) {
   return (
-    <div {...reveal()} className="mt-[clamp(40px,5vw,72px)] @container">
+    <div {...reveal()} className={`${className} @container`}>
       <div className="relative text-[33.1cqw]">
         <p className="heading text-[1em] leading-none tracking-normal whitespace-nowrap text-pale">Yichala</p>
         <p

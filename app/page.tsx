@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Hero } from "@/components/home/Hero";
+import { TenetsPoster } from "@/components/home/TenetsPoster";
 import { Warmup } from "@/components/home/Warmup";
 import { Yichala } from "@/components/home/Yichala";
 import { JoinSection } from "@/components/JoinSection";
@@ -8,7 +9,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Stripe } from "@/components/Stripe";
 import { reveal } from "@/lib/reveal";
-import { keyItems, pillars, races, teamPhotos, tenets, ticker, wholeAthlete } from "@/lib/content";
+import { keyItems, pillars, races, teamPhotos, tenets, tenetsTitle, ticker, wholeAthlete } from "@/lib/content";
 
 const arrow = (
   <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-none transition-transform duration-300 ease-(--ease-soft) group-hover:translate-x-0.5 group-hover:-translate-y-0.5 max-[860px]:h-5 max-[860px]:w-5">
@@ -92,26 +93,10 @@ export default function Home() {
           </div>
         </div>
 
-        <div {...reveal()} className="mx-[calc(50%-50vw)] mt-[clamp(40px,5vw,72px)] overflow-hidden">
-          <div className="motion-pause flex w-max animate-tenets">
-            {[0, 1].map((copy) => (
-              <ul key={copy} aria-hidden={copy > 0 || undefined} className="m-0 flex flex-none list-none p-0">
-                {tenets.map((t, i) => (
-                  <li
-                    key={t}
-                    className={`heading pr-[0.32em] text-[clamp(48px,7.2vw,104px)] leading-[1.15] whitespace-nowrap ${
-                      i % 2 ? "text-[#6B6B6B]" : "text-graphite"
-                    }`}
-                  >
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            ))}
-          </div>
+        <div className="mx-auto mt-[clamp(56px,7vw,112px)] max-w-[960px]">
+          <TenetsPoster title={tenetsTitle} lines={tenets} />
+          <Yichala className="mt-[0.6%]" />
         </div>
-
-        <Yichala />
       </section>
 
       <Stripe />

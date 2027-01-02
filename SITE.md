@@ -20,7 +20,7 @@ Built from the "Design 2" prototype (December 30, 2026). The client's design not
 - Everything switches off for visitors who turn on reduced motion
 
 ## Pages
-- **Home** (`/`) - fading hero of the three 2026 wins, ticker, "Good runners. Made great." (Train / Race / Team), "The whole athlete." box, tenets marquee, "Yichala / It is possible", the races we go to, team photos, Key team items, Warm-up routines (tabs), "Are you all in?" and footer
+- **Home** (`/`) - fading hero of the three 2026 wins, ticker, "Good runners. Made great." (Train / Race / Team), "The whole athlete." box, the "Tenets of success." poster (every line stretched to the same width, alternating black and gray) ending in "Yichala / It is possible", the races we go to, team photos, Key team items, Warm-up routines (tabs), "Are you all in?" and footer
 - **Coaches** (`/coaches`) - six coach cards with bios in a side panel, Coach J quote, college logo wall, press links
 - **Meets** (`/meets`) - the 2026 schedule grouped by month with small calendars. The next meet is green. Past meets link to Athletic.net results; upcoming ones have an add-to-calendar button. Refreshes every hour.
 
@@ -50,6 +50,7 @@ Built from the "Design 2" prototype (December 30, 2026). The client's design not
 - Every push to `main` deploys automatically on Vercel (team: midnight-designs)
 
 ## Recent Changes
+- 2027-01-01: Tenets are now a full-width type poster instead of a scrolling marquee. Coach J's bio lists the #1 San Diego and #2 CIF Division IV team marks by course.
 - 2027-01-01: Made the header sticky (hides on scroll down, shows on scroll up) and the phone menu open smoothly from a black header.
 - 2027-01-01: Black outlined buttons now turn white with black text on hover.
 - 2026-12-31: Smoothed the coach bio panel: longer, gentler slide in from the right, no page jump when it opens.

@@ -50,6 +50,7 @@ Built from the "Design 2" prototype (December 30, 2026). The client's design not
 - Every push to `main` deploys automatically on Vercel (team: midnight-designs)
 
 ## Recent Changes
+- 2027-01-01: Added two MCAL records to Coach J's track and field highlights.
 - 2027-01-01: Tenets are now a full-width type poster instead of a scrolling marquee. Coach J's bio lists the #1 San Diego and #2 CIF Division IV team marks by course.
 - 2027-01-01: Made the header sticky (hides on scroll down, shows on scroll up) and the phone menu open smoothly from a black header.
 - 2027-01-01: Black outlined buttons now turn white with black text on hover.

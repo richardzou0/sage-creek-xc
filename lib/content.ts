@@ -256,6 +256,8 @@ export const coaches: Coach[] = [
             "12 individuals and one 4x800m relay advanced to the CIF State Meet",
             "#1 all-time boy in San Diego history, 800m",
             "#2 all-time boy and #6 all-time girl in MCAL history, 800m",
+            "#1 all-time boys 4x1 mile in MCAL history",
+            "#9 all-time boy in MCAL history, 3200m",
             "2021 Utah State Champion, 200m",
             "School records in the 100m, 200m, 400m, 800m, 1600m, 3200m, 4x400m, 4x800m, 4x1 mile and DMR",
           ],

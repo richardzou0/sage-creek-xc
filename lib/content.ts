@@ -70,6 +70,13 @@ export const pillars = [
     alt: "The girls in a huddle before a race",
     position: "50% 50%",
   },
+  {
+    title: "Win.",
+    text: "State Champions.",
+    src: "/images/josiah-state.jpg",
+    alt: "Josiah Bowman celebrating his CIF Division IV state title",
+    position: "50% 50%",
+  },
 ];
 
 export const wholeAthlete = [

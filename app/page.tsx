@@ -40,7 +40,7 @@ export default function Home() {
           <br />
           Made great.
         </h2>
-        <div className="mt-[clamp(36px,4.5vw,64px)] grid grid-cols-3 gap-10 max-[820px]:grid-cols-1 max-[820px]:gap-6">
+        <div className="mt-[clamp(36px,4.5vw,64px)] grid grid-cols-4 gap-8 max-[1100px]:grid-cols-2 max-[1100px]:gap-10 max-[820px]:grid-cols-1 max-[820px]:gap-6">
           {pillars.map((p, i) => (
             <div key={p.title} {...reveal(i)} className="group max-[820px]:grid max-[820px]:grid-cols-[132px_minmax(0,1fr)] max-[820px]:items-center max-[820px]:gap-[18px]">
               <div className="overflow-hidden rounded-md">
@@ -49,13 +49,13 @@ export default function Home() {
                   alt={p.alt}
                   width={800}
                   height={800}
-                  sizes="(max-width: 820px) 132px, 33vw"
+                  sizes="(max-width: 820px) 132px, (max-width: 1100px) 50vw, 25vw"
                   className="aspect-square w-full object-cover transition-transform duration-700 ease-(--ease-soft) group-hover:scale-[1.04]"
                   style={{ objectPosition: p.position }}
                 />
               </div>
               <div>
-                <h3 className="heading mt-6 text-[clamp(38px,4vw,60px)] max-[820px]:mt-0">{p.title}</h3>
+                <h3 className="heading mt-6 text-[clamp(38px,3.6vw,52px)] max-[820px]:mt-0">{p.title}</h3>
                 <p className="mt-3 mb-0 text-lg leading-normal text-graphite max-[820px]:mt-1.5 max-[820px]:text-base">{p.text}</p>
               </div>
             </div>

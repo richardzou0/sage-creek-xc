@@ -20,7 +20,7 @@ Built from the "Design 2" prototype (December 30, 2026). The client's design not
 - Everything switches off for visitors who turn on reduced motion
 
 ## Pages
-- **Home** (`/`) - fading hero of the three 2026 wins, ticker, "Good runners. Made great." (Train / Race / Team), "The whole athlete." box, the "Tenets of success." poster (every line stretched to the same width, alternating black and gray) ending in a black "Yichala.", the races we go to, team photos, Key team items, Warm-up routines (tabs), "Are you all in?" and footer
+- **Home** (`/`) - fading hero of the three 2026 wins, ticker, "Good runners. Made great." (Train / Race / Team / Win), "The whole athlete." box, the "Tenets of success." poster (every line stretched to the same width, alternating black and gray) ending in a black "Yichala.", the races we go to, team photos, Key team items, Warm-up routines (tabs), "Are you all in?" and footer
 - **Coaches** (`/coaches`) - six coach cards with bios in a side panel, Coach J quote, college logo wall, press links
 - **Meets** (`/meets`) - the 2027 schedule on top and the 2026 season with results underneath, each grouped by month with small calendars. The next meet is green. Past meets link to Athletic.net results; upcoming ones have an add-to-calendar button. Refreshes every hour.
 
@@ -49,6 +49,7 @@ Built from the "Design 2" prototype (December 30, 2026). The client's design not
 - Every push to `main` deploys automatically on Vercel (team: midnight-designs)
 
 ## Recent Changes
+- 2027-01-02: Added a fourth panel to "Good runners. Made great.": Win. State Champions., with the photo of Josiah Bowman winning state.
 - 2027-01-02: "The best races are where we go" now shows six races in order: Cool Breeze, Woodbridge, Rose City Invite, Mt. SAC, CIF State Meet (new photo) and NXN.
 - 2027-01-02: Meets page shows 2027 (Rose City on Oct 8 so far) above 2026. Add 2027 meets to `meets2027` in lib/content.ts and remove 2026 meets one by one as it fills. The home hero button now says "2027 meets".
 - 2027-01-02: "Yichala." is now the last line of the tenets poster, like the reference image (the "It is possible" band was removed).

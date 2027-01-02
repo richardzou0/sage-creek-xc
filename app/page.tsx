@@ -47,10 +47,10 @@ export default function Home() {
                 <Image
                   src={p.src}
                   alt={p.alt}
-                  width={800}
+                  width={600}
                   height={800}
                   sizes="(max-width: 820px) 132px, (max-width: 1100px) 50vw, 25vw"
-                  className="aspect-square w-full object-cover transition-transform duration-700 ease-(--ease-soft) group-hover:scale-[1.04]"
+                  className="aspect-[3/4] w-full object-cover transition-transform duration-700 ease-(--ease-soft) group-hover:scale-[1.04]"
                   style={{ objectPosition: p.position }}
                 />
               </div>

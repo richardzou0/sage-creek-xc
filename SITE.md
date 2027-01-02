@@ -49,6 +49,8 @@ Built from the "Design 2" prototype (December 30, 2026). The client's design not
 - Every push to `main` deploys automatically on Vercel (team: midnight-designs)
 
 ## Recent Changes
+- 2027-01-02: Meets page lists 2027 and 2026 back to back (no gap) with one shared photo and calendar column; calendar months now show the year. Fixed months that need six calendar rows (October 2027 was missing the 31st).
+- 2027-01-02 (preview, trying it out): Train / Race / Team / Win photos are taller (3:4) so the Win panel can show the full Josiah Bowman "D4 CA State Champ" graphic.
 - 2027-01-02: Added a fourth panel to "Good runners. Made great.": Win. State Champions., with the photo of Josiah Bowman winning state.
 - 2027-01-02: "The best races are where we go" now shows six races in order: Cool Breeze, Woodbridge, Rose City Invite, Mt. SAC, CIF State Meet (new photo) and NXN.
 - 2027-01-02: Meets page shows 2027 (Rose City on Oct 8 so far) above 2026. Add 2027 meets to `meets2027` in lib/content.ts and remove 2026 meets one by one as it fills. The home hero button now says "2027 meets".

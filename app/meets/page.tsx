@@ -20,11 +20,7 @@ export default function MeetsPage() {
   return (
     <div className="relative bg-white text-lg leading-normal text-ink">
       <SiteHeader current="Meets" />
-      {seasons
-        .filter((s) => s.meets.length)
-        .map((s, i) => (
-          <MeetsSchedule key={s.year} meets={s.meets} season={s.year} today={today} heading={i ? "h2" : "h1"} />
-        ))}
+      <MeetsSchedule seasons={seasons.filter((s) => s.meets.length)} today={today} />
       <Stripe />
       <JoinSection />
       <SiteFooter />

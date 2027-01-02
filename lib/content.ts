@@ -73,8 +73,8 @@ export const pillars = [
   {
     title: "Win.",
     text: "State Champions.",
-    src: "/images/josiah-state.jpg",
-    alt: "Josiah Bowman celebrating his CIF Division IV state title",
+    src: "/images/josiah-graphic.jpg",
+    alt: "Josiah Bowman, D4 CA state champion, 15:03.4",
     position: "50% 50%",
   },
 ];
